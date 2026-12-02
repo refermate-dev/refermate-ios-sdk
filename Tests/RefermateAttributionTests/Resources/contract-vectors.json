@@ -1,0 +1,246 @@
+{
+  "version": "0.3.0",
+  "clickIdParsing": [
+    {
+      "input": "0123456789abcdef",
+      "allowTest": true,
+      "expected": "0123456789abcdef"
+    },
+    {
+      "input": "  0123456789abcdef\n",
+      "allowTest": false,
+      "expected": "0123456789abcdef"
+    },
+    {
+      "input": "\u00a00123456789abcdef\ufeff",
+      "allowTest": true,
+      "expected": "0123456789abcdef"
+    },
+    { "input": "0123456789ABCDEF", "allowTest": true, "expected": null },
+    {
+      "input": "rmv_Qm7Tz2Lp9Xc4Vb8Nw1Rk6Hs3Jd5Gf0Ay",
+      "allowTest": true,
+      "expected": "rmv_Qm7Tz2Lp9Xc4Vb8Nw1Rk6Hs3Jd5Gf0Ay"
+    },
+    {
+      "input": "rmv_Qm7Tz2Lp9Xc4Vb8Nw1Rk6Hs3Jd5Gf0Ay",
+      "allowTest": false,
+      "expected": null
+    },
+    { "input": "rmv_too_short", "allowTest": true, "expected": null },
+    { "input": "0123456789abcde", "allowTest": true, "expected": null },
+    { "input": "0123456789abcdef0", "allowTest": true, "expected": null },
+    { "input": "0123456789abcdeg", "allowTest": true, "expected": null },
+    { "input": "", "allowTest": true, "expected": null }
+  ],
+  "playInstallReferrer": [
+    {
+      "input": "rm_click=0123456789abcdef",
+      "allowTest": true,
+      "expected": "0123456789abcdef"
+    },
+    {
+      "input": "utm_source=refermate&rm_click=0123456789abcdef&utm_medium=ios",
+      "allowTest": true,
+      "expected": "0123456789abcdef"
+    },
+    {
+      "input": "rm_click%3D0123456789abcdef",
+      "allowTest": true,
+      "expected": "0123456789abcdef"
+    },
+    {
+      "input": "utm_source=foo%26rm_click%3D0123456789abcdef",
+      "allowTest": true,
+      "expected": null
+    },
+    { "input": "rm_click=%E0%A4%A", "allowTest": true, "expected": null },
+    { "input": "utm_source=organic", "allowTest": true, "expected": null }
+  ],
+  "urlExtraction": [
+    {
+      "input": "https://refermate.com/mobile-app?rm_click=0123456789abcdef",
+      "allowTest": true,
+      "expected": "0123456789abcdef"
+    },
+    {
+      "input": "https://refermate.com/mobile-app?rm_click=+0123456789abcdef+",
+      "allowTest": true,
+      "expected": "0123456789abcdef"
+    },
+    {
+      "input": "https://refermate.com/mobile-app?rm_click=0123456789abcdef&rm_click=fedcba9876543210",
+      "allowTest": true,
+      "expected": "0123456789abcdef"
+    },
+    {
+      "input": "https://refermate.com/mobile-app#rm_click=0123456789abcdef",
+      "allowTest": true,
+      "expected": null
+    },
+    {
+      "input": "myapp://open?foo=1&rm_click=0123456789abcdef",
+      "allowTest": true,
+      "expected": "0123456789abcdef"
+    },
+    {
+      "input": "/mobile-app?rm_click=0123456789abcdef",
+      "allowTest": true,
+      "expected": "0123456789abcdef"
+    },
+    {
+      "input": "https://refermate.com/mobile-app?rm_click=%E0%A4%A",
+      "allowTest": true,
+      "expected": null
+    }
+  ],
+  "iosDeferredClipboardPayload": [
+    {
+      "input": "https://refermate.com/mobile-app?rm_click=0123456789abcdef",
+      "allowedHosts": ["refermate.com"],
+      "allowBareToken": false,
+      "allowTest": false,
+      "expected": "0123456789abcdef"
+    },
+    {
+      "input": "https://www.refermate.com/mobile-app?rm_click=0123456789abcdef",
+      "allowedHosts": ["refermate.com"],
+      "allowBareToken": false,
+      "allowTest": false,
+      "expected": "0123456789abcdef"
+    },
+    {
+      "input": "https://evilrefermate.com/mobile-app?rm_click=0123456789abcdef",
+      "allowedHosts": ["refermate.com"],
+      "allowBareToken": false,
+      "allowTest": false,
+      "expected": null
+    },
+    {
+      "input": "https://user:pass@refermate.com/mobile-app?rm_click=0123456789abcdef",
+      "allowedHosts": ["refermate.com"],
+      "allowBareToken": false,
+      "allowTest": false,
+      "expected": null
+    },
+    {
+      "input": "https://refermate.com/mobile-app?rm_click=0123456789abcdef",
+      "allowedHosts": [],
+      "allowBareToken": false,
+      "allowTest": false,
+      "expected": null
+    },
+    {
+      "input": "0123456789abcdef",
+      "allowedHosts": ["refermate.com"],
+      "allowBareToken": false,
+      "allowTest": false,
+      "expected": null
+    },
+    {
+      "input": "0123456789abcdef",
+      "allowedHosts": ["refermate.com"],
+      "allowBareToken": true,
+      "allowTest": false,
+      "expected": "0123456789abcdef"
+    }
+  ],
+  "storedStateMigration": [
+    {
+      "name": "empty_null",
+      "raw": null,
+      "expected": {
+        "click": null,
+        "iosDeferredChecked": false,
+        "iosProbabilisticChecked": false,
+        "playChecked": false
+      }
+    },
+    {
+      "name": "legacy_bare_click",
+      "raw": "0123456789abcdef",
+      "expected": {
+        "captureMethod": "deep_link",
+        "click": "0123456789abcdef",
+        "iosDeferredChecked": true,
+        "iosProbabilisticChecked": true,
+        "matchConfidence": "deterministic",
+        "playChecked": false
+      }
+    },
+    {
+      "name": "v0_1_json_upgrader",
+      "raw": "{\"click\":\"0123456789abcdef\",\"playChecked\":false}",
+      "expected": {
+        "click": "0123456789abcdef",
+        "iosDeferredChecked": true,
+        "iosProbabilisticChecked": true,
+        "matchConfidence": "deterministic",
+        "playChecked": false
+      }
+    },
+    {
+      "name": "v0_2_json_upgrader",
+      "raw": "{\"click\":null,\"iosDeferredChecked\":false,\"playChecked\":false}",
+      "expected": {
+        "click": null,
+        "iosDeferredChecked": false,
+        "iosProbabilisticChecked": true,
+        "playChecked": false
+      }
+    },
+    {
+      "name": "v0_3_probabilistic_json",
+      "raw": "{\"click\":\"0123456789abcdef\",\"captureMethod\":\"ios_server_match\",\"matchConfidence\":\"probabilistic\",\"iosDeferredChecked\":true,\"iosProbabilisticChecked\":true,\"playChecked\":false}",
+      "expected": {
+        "captureMethod": "ios_server_match",
+        "click": "0123456789abcdef",
+        "iosDeferredChecked": true,
+        "iosProbabilisticChecked": true,
+        "matchConfidence": "probabilistic",
+        "playChecked": false
+      }
+    },
+    {
+      "name": "malformed_json",
+      "raw": "{bad",
+      "expected": {
+        "click": null,
+        "iosDeferredChecked": false,
+        "iosProbabilisticChecked": false,
+        "playChecked": false
+      }
+    }
+  ],
+  "serverEventIdDeterminism": [
+    {
+      "event": "install",
+      "clickId": "0123456789abcdef",
+      "test": false,
+      "expected": "install:live:click:0123456789abcdef"
+    },
+    {
+      "event": "activation",
+      "customerId": "user_🚀_42",
+      "test": false,
+      "expected": "activation:live:customer:sha256:00555f4d54c619b6acb3629b91fbd21a"
+    }
+  ],
+  "serverMatchProtocol": {
+    "appScope": "refermate-ios",
+    "deviceFamily": "iphone",
+    "keyId": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+    "nonce": "nonce_abc123_XYZ",
+    "expectedChallengeString": "refermate-ios-match:v1|refermate-ios|iphone|AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE|nonce_abc123_XYZ",
+    "expectedClientDataHashHex": "5af79731a642eb378a2dd36d679be9841f1a076a5802fd11896a4217e962d14e",
+    "expectedClientDataHashBase64Url": "WveXMaZC6zeKLdNtZ5vphB8aB2pYAv0RiWpCF-li0U4",
+    "endpoints": {
+      "arm": "/api/mobile-attribution/arm",
+      "matchNonce": "/api/mobile-attribution/match-nonce",
+      "match": "/api/mobile-attribution/match"
+    },
+    "terminalMatchStatuses": ["matched", "miss", "ambiguous"],
+    "rotateStatus": 401,
+    "rotateAction": "rotate"
+  }
+}
